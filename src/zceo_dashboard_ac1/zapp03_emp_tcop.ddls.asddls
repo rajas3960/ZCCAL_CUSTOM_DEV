@@ -13,10 +13,11 @@ define view entity ZAPP03_EMP_TCOP as select from ZAPP03_EB_CMP
                    USED IN -------------  ZAPP03_NETPROFIT      */
 
 {
-//    key CompanyCode,
+    key CompanyCode,
     key Fiscal_YEAR,
     key Fiscal_Period,
-//    key CompanyCodeCurrency,
+    key  Plant,
+    CompanyCodeCurrency,
     TOTAL_RAW_MATERIALS,
     TOTAL_FG_WIP,
     TOTAL_POWER,
@@ -37,6 +38,7 @@ define view entity ZAPP03_EMP_TCOP as select from ZAPP03_EB_CMP
     TOTAL_Frt_ED_paid,
     TOTAL_Trading_Profit,
     Total_Fixed_Cost,
+    Total_Net_Sales,
     EBITDA,
     CONTRIBUTION_MARGIN_PERCENT,
     

@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Manage Workflow For PR-SRN"
+  },
+  "ui5AppDetails": {
+    "appId": "zsrnprmatrix"
+  },
+  "navigation": {
+    "targetMappingId": "ZMM_CH_APP21_UI5R_TM",
+    "semanticObject": "zsrn_pr_matrix",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZMM_CH_APP21_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Manage Workflow For PR-SRN",
+        "subtitle": "Master Apps"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+managed implementation in class zbp_db_dasboard_rv unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZDB_DASBOARD_RV alias hdr
+persistent table zci_matrix_t1
+draft table zci_matrix_td
+lock master total etag Lastchangedat
+authorization master ( instance )
+etag master Lastchangedat
+
+{
+    create ( authorization : global );
+    update;
+    delete;
+
+    field ( mandatory : create, readonly : update )
+        Bukrs,
+        Montha,
+        Yeard,
+        Werks;
+
+    field ( readonly )
+        createdat,
+        createdby,
+        lastchangedby,
+        Lastchangedat;
+
+    draft action Resume;
+    draft action Edit;
+    draft action Activate optimized;
+    draft action Discard;
+    draft determine action Prepare;
+
+    mapping for zci_matrix_t1 corresponding;
+
+//{
+//  create ( authorization : global );
+//  update;
+//  delete;
+//  field ( numbering : managed, readonly ) Uuid;
+//  field(readonly) Lastchangedat,Lastchangedby,Createdat,Createdby;
+//  draft action Resume;
+//  draft action Edit;
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft determine action Prepare;
+//
+//
+//validation validateDuplicatePlan on save
+//{
+//    create;
+//    update;
+//}
+
+
+}

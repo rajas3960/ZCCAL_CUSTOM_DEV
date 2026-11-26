@@ -14,14 +14,16 @@ define view entity ZAPP03_GL_LIST as select from I_JournalEntryItem
                 USED IN  ----   ZAPP03_GL_SUM      */
 
 
-//    key CompanyCode,
+    key CompanyCode,
     key AccountingDocument,
-    key FiscalYear             as Fiscal_YEAR,
+//    key FiscalYear             as Fiscal_YEAR,
+key cast( FiscalYear as abap.char(4) ) as Fiscal_YEAR,
     key AccountingDocumentItem,
         PostingDate,
         BaseUnit,
+        Plant,
         DebitCreditCode,
-        FiscalPeriod           as Fiscal_Period,
+        substring( FiscalPeriod, 2, 2 ) as Fiscal_Period,
         Product,
         GLAccount,
         CompanyCodeCurrency,
@@ -380,11 +382,19 @@ when GLAccount = '0000643001'
        
         then cast( AmountInCompanyCodeCurrency as abap.dec( 15, 2 ) )
          else cast( 0 as abap.dec( 15, 2 ) )
-  end as Trading_Profit
+  end as Trading_Profit,
            
-        /*******
-         ************* Amount
-                      **********/
+                      
+   case
+      
+     when GLAccount = '0000400000'
+       or GLAccount = '0000400001'
+       or GLAccount = '0000400002'
+
+       
+        then cast( AmountInCompanyCodeCurrency as abap.dec( 15, 2 ) )
+         else cast( 0 as abap.dec( 15, 2 ) )
+  end as Net_Sales
                       
 
 }

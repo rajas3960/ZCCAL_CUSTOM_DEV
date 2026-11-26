@@ -14,10 +14,11 @@ define view entity ZAPP03_GL_SUM as select from ZAPP03_GL_LIST
     
 {
       
-//    key CompanyCode,
+    key CompanyCode,
     key Fiscal_YEAR,
     key Fiscal_Period,
-//    key CompanyCodeCurrency,
+    key Plant,
+     CompanyCodeCurrency,
       
     sum( OTHER_INCOME)           as TOTAL_OTHER_INCOME,
     sum( Raw_Materials )         as TOTAL_RAW_MATERIALS,
@@ -37,13 +38,16 @@ define view entity ZAPP03_GL_SUM as select from ZAPP03_GL_LIST
     sum( Director_Rem )          as TOTAL_Director_Rem,
     sum( Auditors_Rem )          as TOTAL_Auditors_Rem,
     sum( Finance_Charges )       as TOTAL_Finance_Charges,
-    sum( Trading_Profit )        as TOTAL_Trading_Profit
+    sum( Trading_Profit )        as TOTAL_Trading_Profit,
+    sum(Net_Sales)               as Total_Net_Sales
 
 }
 group by
-//    CompanyCode,
+    CompanyCode,
     Fiscal_YEAR,
-    Fiscal_Period
+    Fiscal_Period,
+    CompanyCodeCurrency,
+    Plant
 //     CompanyCodeCurrency
      
      

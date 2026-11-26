@@ -13,10 +13,11 @@ define view entity ZAPP03_CASHPROFIT as select from ZAPP03_NETPROFIT
                      USED IN ------------  ZAPP03_FINAL_ACTUALLS      */
 
 {
-//    key CompanyCode, 
+    key CompanyCode, 
     key Fiscal_YEAR,
     key Fiscal_Period,
-//    key CompanyCodeCurrency,
+    key Plant,
+     CompanyCodeCurrency,
     TOTAL_RAW_MATERIALS, 
     TOTAL_FG_WIP,
     TOTAL_POWER,
@@ -37,6 +38,7 @@ define view entity ZAPP03_CASHPROFIT as select from ZAPP03_NETPROFIT
     TOTAL_Frt_ED_paid,
     TOTAL_Trading_Profit,
     Total_Fixed_Cost,
+    Total_Net_Sales,
     EBITDA,
     CONTRIBUTION_MARGIN_PERCENT,
     EBITDA_MARGIN_PERCENT,

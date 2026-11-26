@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Manage Dashboard Matrix"
+  },
+  "ui5AppDetails": {
+    "appId": "zdashapp01"
+  },
+  "navigation": {
+    "targetMappingId": "ZPP_DAS_RP01_UI5R_TM",
+    "semanticObject": "YY1_DASH_RP01",
+    "action": "manage",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZPP_DAS_RP01_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Manage Dashboard Matrix"
+      }
+    }
+  ]
+}

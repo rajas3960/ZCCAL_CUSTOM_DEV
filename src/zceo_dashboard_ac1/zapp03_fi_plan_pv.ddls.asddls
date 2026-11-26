@@ -11,7 +11,9 @@
 
 define root view entity ZAPP03_FI_PLAN_PV provider contract transactional_query
   as projection on ZAPP03_FI_PLAN
-{
+{   
+    key Plant,                   
+    key CompanyCode  ,           
     key fiscal_year, 
     key fiscal_period ,
     total_raw_materials ,
@@ -41,6 +43,7 @@ define root view entity ZAPP03_FI_PLAN_PV provider contract transactional_query
     net_profit ,
     total_cost_profit ,
     total_p_b_t ,
+    netsales,
     createdat,
     createdby,
     lastchangedate,

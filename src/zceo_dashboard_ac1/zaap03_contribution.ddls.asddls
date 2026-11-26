@@ -15,10 +15,11 @@ define view entity ZAAP03_CONTRIBUTION as select from ZAPP03_VR_FX_C
 {
 
 
-//    key CompanyCode,
+    key CompanyCode,
     key Fiscal_YEAR,
     key Fiscal_Period,
-//    key CompanyCodeCurrency,
+    key Plant,
+    CompanyCodeCurrency,
     TOTAL_RAW_MATERIALS,
     TOTAL_FG_WIP,
     TOTAL_POWER,
@@ -38,8 +39,9 @@ define view entity ZAAP03_CONTRIBUTION as select from ZAPP03_VR_FX_C
     TOTAL_Frt_ED_paid, 
     TOTAL_Trading_Profit,
     Total_Fixed_Cost,
+    Total_Net_Sales,
 
-    TOTAL_OTHER_INCOME
+    Total_Net_Sales
     - TOTAL_VARIABLE_COST
     as TOTAL_CONTRIBUTION
 }

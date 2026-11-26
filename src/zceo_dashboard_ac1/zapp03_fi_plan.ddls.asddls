@@ -9,7 +9,8 @@
 }
 define root view entity ZAPP03_FI_PLAN as select from zapp03_fi_ac2
 {
-
+    key plant ,                  
+    key companycode ,            
     key fiscal_year, 
     key fiscal_period ,
     total_raw_materials ,
@@ -39,12 +40,10 @@ define root view entity ZAPP03_FI_PLAN as select from zapp03_fi_ac2
     net_profit ,
     total_cost_profit ,
     total_p_b_t,
-    @Semantics.user.createdBy: true
+    netsales,
+   
    createdby,
-   @Semantics.systemDateTime.createdAt: true
    createdat,
-   @Semantics.user.lastChangedBy: true
    lastchangedby,
-   @Semantics.systemDateTime.lastChangedAt: true
    lastchangedate
 }

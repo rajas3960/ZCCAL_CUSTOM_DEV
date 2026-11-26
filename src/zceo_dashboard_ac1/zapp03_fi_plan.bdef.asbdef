@@ -12,17 +12,26 @@ authorization master ( instance )
 etag master lastchangedby
 {
   create ( authorization : global );
-  update;
-  delete;
-  field ( readonly ) Createdat, Createdby;
-//   Lastchangedate, Lastchangedby;
+    update;
+    delete;
 
-  draft action Resume;
-  draft action Edit;
-  draft action Activate optimized;
-  draft action Discard;
-  draft determine action Prepare; //{ validation ( always )  ; }
+    field ( mandatory : create, readonly : update )
+        companycode,
+        fiscal_period,
+        fiscal_year,
+        plant;
 
+    field ( readonly )
+        createdat,
+        createdby,
+        lastchangedby,
+        lastchangedate;
 
-mapping for zapp03_fi_ac2 corresponding ;
+    draft action Resume;
+    draft action Edit;
+    draft action Activate optimized;
+    draft action Discard;
+    draft determine action Prepare;
+
+    mapping for zapp03_fi_ac2 corresponding;
 }

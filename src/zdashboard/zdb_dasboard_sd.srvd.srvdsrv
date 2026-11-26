@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination For UI'
+define service ZDB_DASBOARD_SD {
+  expose ZDB_DASBOARD_PV as Mainpage;
+}

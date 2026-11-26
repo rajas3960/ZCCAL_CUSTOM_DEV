@@ -30,7 +30,7 @@ define view entity ZAPP02_Prod_AGG
             1,
             4
         ) as Fiscal_Year,
-
+  
         B.Material,
         B.CompanyCodeCurrency,
         @Semantics.amount.currencyCode: 'CompanyCodeCurrency'

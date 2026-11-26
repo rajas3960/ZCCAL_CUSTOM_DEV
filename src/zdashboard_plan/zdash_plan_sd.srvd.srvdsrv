@@ -1,0 +1,4 @@
+@EndUserText.label: 'Dashboard Plan SD'
+define service ZDASH_PLAN_SD {
+  expose ZDASH_PLAN_PV;
+}

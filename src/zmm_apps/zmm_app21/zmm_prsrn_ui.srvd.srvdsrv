@@ -1,0 +1,4 @@
+@EndUserText.label: 'PR/SRN Workflow Matrix UI'
+define service ZMM_PRSRN_UI {
+  expose ZMM_CH_APP21 as PRSRNMatrix;
+}

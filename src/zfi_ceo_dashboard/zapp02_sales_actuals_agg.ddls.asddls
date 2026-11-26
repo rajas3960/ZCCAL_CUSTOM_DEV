@@ -35,28 +35,6 @@ define view entity ZAPP02_SALES_Actuals_AGG as select from I_BillingDocumentItem
         U.QuantityDenominator,
         U.AlternativeUnit,
 
-
-//        @Semantics.quantity.unitOfMeasure: 'BaseUnit'
-//        case
-//
-//            when B.BillingQuantityUnit = 'M'
-//                then B.BillingQuantity
-//
-//            when B.BillingQuantityUnit = 'KG'
-//                then
-//                    B.BillingQuantity
-//                    *
-//                    division(
-//                        cast( U.QuantityNumerator as abap.dec(15,5) ),
-//                        cast( U.QuantityDenominator as abap.dec(15,5) ),
-//                        5
-//                    )
-//
-//            else
-//                B.BillingQuantity
-//
-//        end as ConversionQuantity,
-
         case
 
 
@@ -78,9 +56,6 @@ define view entity ZAPP02_SALES_Actuals_AGG as select from I_BillingDocumentItem
                    or B.Product = '000000000015000001'
                    or B.Product = '000000000015000002'
                    or B.Product = '000000000015000003'
-//                   or B.Product = '000000000030000700'
-//                   or B.Product = '000000000030000707'
-//                   or B.Product = '000000000030000694'
                  )
                   then cast( B.BillingQuantity as abap.dec( 15, 2 ) )
          else cast( 0 as abap.dec( 15, 2 ) )
@@ -173,11 +148,6 @@ define view entity ZAPP02_SALES_Actuals_AGG as select from I_BillingDocumentItem
                                                  then cast( B.NetAmount as abap.dec( 15, 2 ) )
          else cast( 0 as abap.dec( 15, 2 ) )
          end as NR_Amount,
-//                then 'NR'
-//
-//            else 'OTHER'
-//
-//        end as SalesCategory,
 
         @Semantics.amount.currencyCode: 'TransactionCurrency'
         B.NetAmount,

@@ -1,0 +1,55 @@
+managed implementation in class zbp_dash_plan_rv unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZDASH_PLAN_RV alias hdr
+persistent table zdash_plan1
+draft table zdash_plan1_d
+lock master total etag Lastchangedat
+authorization master ( instance )
+etag master Lastchangedat
+
+
+{
+    create ( authorization : global );
+    update;
+    delete;
+
+    field ( mandatory : create, readonly : update )
+        companycode,
+        fiscalperiod,
+        fiscalyear,
+        plant;
+
+    field ( readonly )
+        createdat,
+        createdby,
+        lastchangedby,
+        Lastchangedat;
+
+    draft action Resume;
+    draft action Edit;
+    draft action Activate optimized;
+    draft action Discard;
+    draft determine action Prepare;
+
+    mapping for zdash_plan1 corresponding;
+ }
+
+//{
+//  create ( authorization : global );
+//  update;
+//  delete;
+//  field ( numbering : managed, readonly ) Uuid;
+//  field ( mandatory : create, readonly : update )
+//        companycode,
+//        fiscalperiod,
+//        fiscalyear,
+//        plant;
+//  field(readonly) Lastchangedat,Lastchangedby,Createdat,Createdby;
+//  draft action Resume;
+//  draft action Edit;
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft determine action Prepare;
+//}

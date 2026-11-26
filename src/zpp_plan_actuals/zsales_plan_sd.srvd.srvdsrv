@@ -1,0 +1,4 @@
+@EndUserText.label: 'Sales plan SD'
+define service ZSALES_PLAN_SD {
+  expose ZAPP03_PLAN_PV;
+}

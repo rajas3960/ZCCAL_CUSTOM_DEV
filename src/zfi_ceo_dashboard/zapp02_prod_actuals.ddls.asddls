@@ -15,6 +15,7 @@ define view entity ZAPP02_Prod_Actuals
     key Fiscal_Year,
     key Material,
 
+  
     @Semantics.quantity.unitOfMeasure: 'MaterialBaseUnit'
     @Aggregation.default: #SUM
     sum( GoodsReceiptQtyInBaseUnit ) as Quantity,
@@ -27,7 +28,7 @@ define view entity ZAPP02_Prod_Actuals
     CompanyCodeCurrency,
     ManufacturingOrder,
     GoodsMovementType,
-
+//  sum(ManufacturingOrder) as ManufacturingOrder,
   sum( ECU) as ECU_QUANTITY,
  sum( MTN) as MTN_QUANTITY,
  sum( NR) as NR_QUANTITY,
@@ -40,13 +41,9 @@ define view entity ZAPP02_Prod_Actuals
 
     division(
         cast(
-            QuantityNumerator as abap.dec(15,5)
-        ),
+            QuantityNumerator as abap.dec(15,5)),
         cast(
-            QuantityDenominator as abap.dec(15,5)
-        ),
-        5
-    ) as ConversionQuantity,
+            QuantityDenominator as abap.dec(15,5)), 5 ) as ConversionQuantity,
     
     ECU
     + MTN
@@ -57,9 +54,7 @@ define view entity ZAPP02_Prod_Actuals
     + MTN_AMOUNT
     + NR_AMOUNT
     as Product_Amount
-    
-    
-    
+        
 }
 group by
     CompanyCode,

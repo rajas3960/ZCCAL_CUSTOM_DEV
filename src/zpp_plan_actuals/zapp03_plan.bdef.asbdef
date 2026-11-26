@@ -1,0 +1,36 @@
+managed implementation in class zbp_app03_plan unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZAPP03_PLAN
+persistent table zapp03_AP1
+draft table zapp03_AP1_D
+lock master
+total etag lastchangedate
+authorization master ( instance )
+etag master lastchangedate
+{
+    create ( authorization : global );
+    update;
+    delete;
+
+    field ( mandatory : create, readonly : update )
+        companycode,
+        fiscalperiod,
+        fiscalyear,
+        plant;
+
+    field ( readonly )
+        createdat,
+        createdby,
+        lastchangedby,
+        lastchangedate;
+
+    draft action Resume;
+    draft action Edit;
+    draft action Activate optimized;
+    draft action Discard;
+    draft determine action Prepare;
+
+    mapping for zapp03_ap1 corresponding;
+}

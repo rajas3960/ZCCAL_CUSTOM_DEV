@@ -13,10 +13,11 @@ define view entity ZAPP03_VR_FX_C as select from ZAPP03_GL_SUM
                  USED IN -----   ZAAP03_CONTRIBUTION    */
   
 {
-//    key CompanyCode,
+    key CompanyCode,
     key Fiscal_YEAR,
     key Fiscal_Period,
-//    key CompanyCodeCurrency,
+    key Plant,
+    CompanyCodeCurrency,
     
     TOTAL_OTHER_INCOME,
     TOTAL_RAW_MATERIALS,
@@ -35,6 +36,7 @@ define view entity ZAPP03_VR_FX_C as select from ZAPP03_GL_SUM
     TOTAL_Frt_ED_paid,
     TOTAL_Finance_Charges,
     TOTAL_Trading_Profit,
+    Total_Net_Sales,
     
     TOTAL_RAW_MATERIALS
     + TOTAL_FG_WIP

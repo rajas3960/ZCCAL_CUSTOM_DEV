@@ -1,0 +1,68 @@
+@Metadata.layer: #PARTNER
+
+@UI.headerInfo: {
+    typeName: 'Dashboard',
+    typeNamePlural: 'Dashboards',
+    title: {
+        type: #STANDARD,
+        value: 'Bukrs'
+    }
+    ,
+    description: {
+        type: #STANDARD,
+        value: 'Werks'
+    }
+}
+
+annotate entity ZDB_DASBOARD_PV
+    with
+{
+    @UI.facet: [
+        {
+            id: 'GeneralInfo',
+            purpose: #STANDARD,
+            type: #IDENTIFICATION_REFERENCE,
+            label: 'Dashboard Information',
+            position: 10
+        }
+    ]
+
+//    @UI.lineItem: [{ position: 10, label: 'UUID' }]
+//    @UI.identification: [{ position: 10, label: 'UUID' }]
+//    Uuid;
+
+    @UI.lineItem: [{ position: 20, label: 'Company Code' }]
+    @UI.identification: [{ position: 20, label: 'Company Code' }]
+    Bukrs;
+
+    @UI.lineItem: [{ position: 30, label: 'Plant' }]
+    @UI.identification: [{ position: 30, label: 'Plant' }]
+    Werks;
+
+    @UI.lineItem: [{ position: 40, label: 'Month' }]
+    @UI.identification: [{ position: 40, label: 'Month' }]
+    @Consumption.valueHelpDefinition: [{ entity:{ name: 'ZDOM_MONTH_V',element: 'value_low' } }] 
+      @EndUserText.label: 'Fiscal period'  
+    Montha;
+    
+     @UI.lineItem: [{ position: 45, label: 'Year' }]
+    @UI.identification: [{ position: 45, label: 'Year' }]
+      @EndUserText.label: 'Fiscal Year'
+    Yeard;
+
+    @UI.lineItem: [{ position: 50, label: 'Created By' }]
+    @UI.identification: [{ position: 50, label: 'Created By' }]
+    Createdby;
+
+    @UI.lineItem: [{ position: 60, label: 'Created At' }]
+    @UI.identification: [{ position: 60, label: 'Created At' }]
+    Createdat;
+
+    @UI.lineItem: [{ position: 70, label: 'Last Changed By' }]
+    @UI.identification: [{ position: 70, label: 'Last Changed By' }]
+    Lastchangedby;
+
+    @UI.lineItem: [{ position: 80, label: 'Last Changed At' }]
+    @UI.identification: [{ position: 80, label: 'Last Changed At' }]
+    Lastchangedat;
+}

@@ -1,0 +1,128 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+    typeName: 'Dashboard',
+    typeNamePlural: 'Dashboards',
+    title: {
+        type: #STANDARD,
+        value: 'CompanyCode'
+    },
+    description: {
+        type: #STANDARD,
+        value: 'Plant'
+    }
+}
+annotate entity ZDASH_PLAN_PV
+    with 
+{
+     @UI.facet: [
+        {
+            id: 'GeneralInfo',
+            purpose: #STANDARD,
+            type: #IDENTIFICATION_REFERENCE,
+            label: 'Dashboard Information',
+            position: 10
+        }
+    ]
+
+    
+//              @UI.lineItem: [{ position: 20, label: 'UUID' }]
+//    @UI.identification: [{ position: 20, label: 'UUID' }]
+//    uuid;
+    
+          @UI.lineItem: [{ position: 30, label: 'Plant' }]
+    @UI.identification: [{ position: 30, label: 'Plant' }]
+    plant;
+
+          @UI.lineItem: [{ position: 30, label: 'companycode' }]
+    @UI.identification: [{ position: 30, label: 'companycode' }]
+    companycode;
+
+          @UI.lineItem: [{ position: 40, label: 'Fiscal Period' }]
+    @UI.identification: [{ position: 40, label: 'Fiscal Period' }]
+    @Consumption.valueHelpDefinition: [{ entity:{ name: 'ZDOM_MONTH_V',element: 'value_low' } }]
+    @EndUserText.label: 'Fiscal Period'   
+    fiscalperiod;
+    
+          @UI.lineItem: [{ position: 45, label: 'Fiscal Year' }]
+    @UI.identification: [{ position: 45, label: 'Fiscal Year' }]
+    @EndUserText.label: 'Fiscal Year'
+    fiscalyear;
+    
+          @UI.lineItem: [{ position: 55, label: 'Total Other Income' }]
+    @UI.identification: [{ position: 55, label: 'Total Other Income' }]
+    totalotherincome;
+    
+          @UI.lineItem: [{ position: 65, label: 'Total Variable Cost' }]
+    @UI.identification: [{ position: 65, label: 'Total Variable Cost' }]
+    totalvariablecost;
+    
+          @UI.lineItem: [{ position: 75, label: 'Total Contribution' }]
+    @UI.identification: [{ position: 75, label: 'Total Contribution' }]
+    contribution;
+    
+          @UI.lineItem: [{ position: 85, label: 'Total Contribution Percent' }]
+    @UI.identification: [{ position: 85, label: 'Total Contribution Percent' }]
+    contributionpercent;
+    
+          @UI.lineItem: [{ position: 95, label: 'Total FixedCosts' }]
+    @UI.identification: [{ position: 95, label: 'Total FixedCosts' }]
+    fixedcosts;
+    
+          @UI.lineItem: [{ position: 105, label: 'Total EBITDA' }]
+    @UI.identification: [{ position: 105, label: 'Total EBITDA' }]
+    ebitda;
+    
+         @UI.lineItem: [{ position: 115, label: 'Total EBITDPercent' }]
+    @UI.identification: [{ position:115, label: 'Total EBITDPercent' }]
+    ebitdapercent;
+    
+          @UI.lineItem: [{ position: 125, label: 'Total Finance Charges' }]
+    @UI.identification: [{ position: 125, label: 'Total Finance Charges' }]
+    financecharges;
+    
+          @UI.lineItem: [{ position: 135, label: 'Total Depreciation' }]
+    @UI.identification: [{ position: 135, label: 'Total Depreciation' }]
+    depreciation;
+    
+          @UI.lineItem: [{ position: 145, label: 'Total PBT' }]
+    @UI.identification: [{ position: 145, label: 'Total PBT' }]
+    pbt;
+    
+          @UI.lineItem: [{ position: 155, label: 'TotalTrading' }]
+    @UI.identification: [{ position: 155, label: 'TotalTrading' }]
+    trading;
+    
+          @UI.lineItem: [{ position: 165, label: 'Total Production Quantity' }]
+    @UI.identification: [{ position: 165, label: 'Total Production Quantity' }]
+    productionquantity;
+    
+          @UI.lineItem: [{ position: 175, label: 'Total Production Value' }]
+    @UI.identification: [{ position: 175, label: 'Total Production Value' }]
+    productiontotalamount;
+    
+          @UI.lineItem: [{ position: 185, label: 'Total Sales Quantity' }]
+    @UI.identification: [{ position: 185, label: 'Total Sales Quantity' }]
+    salesquantity;
+    
+          @UI.lineItem: [{ position: 195, label: 'Total Sales Value' }]
+    @UI.identification: [{ position: 195, label: 'Total Sales Value' }]
+    salestotalamount;
+    
+          @UI.lineItem: [{ position: 200, label: 'Created By' }]
+    @UI.identification: [{ position: 200, label: 'Created By' }]
+    createdby;
+
+          @UI.lineItem: [{ position: 210, label: 'Created At' }]
+    @UI.identification: [{ position: 210, label: 'Created At' }]
+    createdat;
+
+          @UI.lineItem: [{ position: 220, label: 'Last Changed By' }]
+    @UI.identification: [{ position: 220, label: 'Last Changed By' }]
+    lastchangedby;
+
+          @UI.lineItem: [{ position: 230, label: 'Last Changed At' }]
+    @UI.identification: [{ position: 230, label: 'Last Changed At' }]
+    lastchangedat;
+    
+}

@@ -1,0 +1,61 @@
+@Metadata.layer: #CUSTOMER
+@UI:{ headerInfo: {
+        typeName: 'PR/SRN WorkFlow Matrix',
+        title: { type: #STANDARD, value: 'Createdbyuser' },
+        description: { type: #STANDARD, value: 'Createdbyusername' }} }
+annotate entity ZMM_CH_APP21 with
+{
+  @UI.facet: [ { id:              'Header',
+                      purpose:         #STANDARD,
+                      type:            #IDENTIFICATION_REFERENCE,
+                      label:           'PR/SRN WorkFlow Matrix',
+                      position:        10 } ]
+  @UI: { lineItem: [{ position: 10}],
+    identification: [{ position: 10 } ] }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_CompanyCodeVH',element: 'CompanyCode' },
+  additionalBinding: [{localElement: 'Ccname', element: 'CompanyCodeName'}]  }]
+  @UI.selectionField: [{ position: 10 }]
+  Companycode;
+  @UI: { lineItem: [{ position: 20}],
+    identification: [{ position: 20 } ] }
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZMM_DEPT_VH', element: 'value_low' }, distinctValues: true } ]    
+  @UI.selectionField: [{ position: 20 }]
+  Wfdepartment;
+  @UI: { lineItem: [{ position: 30}],
+    identification: [{ position: 30 } ] }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_BusinessUserVH',element: 'UserID' },
+  additionalBinding: [{localElement: 'Createdbyusername', element: 'PersonFullName'}]  }]
+  Createdbyuser;
+  @UI.hidden: true
+  Ccname;
+  @UI.hidden: true
+  Createdbyusername;
+  @UI: { lineItem: [{ position: 40}],
+    identification: [{ position: 40 } ] }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_BusinessUserVH',element: 'UserID' },
+  additionalBinding: [{localElement: 'L1username', element: 'PersonFullName'}]  }]    
+  L1approver;
+  @EndUserText.label: 'l1'
+  L1username;
+  @UI: { lineItem: [{ position: 50}],
+    identification: [{ position: 50 } ] }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_BusinessUserVH',element: 'UserID' },
+  additionalBinding: [{localElement: 'L2username', element: 'PersonFullName'}]  }]    
+  L2approver;
+  @UI.hidden: true
+  L2username;
+  @UI: { lineItem: [{ position: 60}],
+    identification: [{ position: 60 } ] }
+  Createdby;
+  @UI: { lineItem: [{ position: 70}],
+    identification: [{ position: 70 } ] }
+  Createdat;
+  @UI.hidden: true
+  Lastchangedby;
+  @UI.hidden: true
+  Lastchangedat;
+  @UI.hidden: true
+  Workflowdes;
+  @UI.hidden: true
+  PersonFullName;
+}

@@ -1,0 +1,28 @@
+managed implementation in class zbp_mm_ih_app21 unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZMM_IH_APP21 //alias <alias_name>
+persistent table zmm_app21_db
+draft table zmm_app21_dbd
+lock master total etag Lastchangedat
+authorization master ( instance )
+etag master Lastchangedat
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( mandatory : create )  Companycode, Wfdepartment, Createdbyuser;
+  field (readonly) Ccname,Createdbyusername,L2username,Createdat,Createdby,Lastchangedat,Lastchangedby,
+                    PersonFullName,Workflowdes;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Resume;
+  draft action Discard;
+  draft determine action Prepare;
+
+  determination head_modify on save { create;}
+  determination modify on modify { field L1approver; field L2approver; }
+  mapping for zmm_app21_db corresponding;
+}

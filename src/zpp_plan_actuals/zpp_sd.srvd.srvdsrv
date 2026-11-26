@@ -1,0 +1,4 @@
+@EndUserText.label: 'Production SB'
+define service ZPP_SD {
+  expose ZAPP03_PLAN_PV;
+}

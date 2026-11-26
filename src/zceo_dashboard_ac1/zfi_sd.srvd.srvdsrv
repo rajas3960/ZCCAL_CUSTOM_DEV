@@ -1,0 +1,4 @@
+@EndUserText.label: 'FI SD'
+define service ZFI_SD {
+  expose ZAPP03_FI_PLAN_PV;
+}
